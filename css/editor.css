@@ -1,0 +1,179 @@
+/* =========================================================
+ * 게임 엔진 에디터 풍 UI
+ *   프로필 = Inspector / 목차 = Hierarchy / 영상 = Game 뷰 / 업적 = Console 로그
+ *   style.css 위에 덮어씌우는 레이어 (색은 style.css의 변수 사용)
+ * ========================================================= */
+:root {
+  --radius: 4px;
+  --radius-sm: 3px;
+  --panel-head: var(--bg-elev);
+}
+
+/* 패널 공통: 얇은 테두리 + 상단 탭 바 */
+:root .hero-profile,
+:root .project-meta,
+:root .toc-panel,
+:root .detail-meta,
+:root .challenge,
+:root .stat {
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+:root .panel-tab,
+:root .hero-profile::before,
+:root .project-meta::before,
+:root .toc-panel::before {
+  display: flex; align-items: center; gap: 6px;
+  height: 28px; padding: 0 10px;
+  background: var(--panel-head); border-bottom: 1px solid var(--line-strong);
+  font-family: var(--font-code); font-size: 0.75rem; font-weight: 600; color: var(--text-dim);
+}
+
+/* 헤더 → 에디터 메뉴바 */
+:root .site-header { background: var(--bg-elev); backdrop-filter: none; }
+:root .logo::before { content: "◧ "; }
+:root .site-nav a {
+  border-radius: var(--radius) var(--radius) 0 0; font-family: var(--font-code); font-size: 0.8125rem;
+}
+:root .site-nav a.is-active {
+  background: var(--bg-card); color: var(--text);
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+
+/* Hero */
+:root .hero { background: var(--bg); }
+:root .hero-kicker::before { content: "// "; color: var(--text-mute); }
+:root .hero-kicker { font-family: var(--font-code); }
+
+/* Inspector (프로필 카드) */
+:root .hero-profile { padding: 0 0 var(--s2); overflow: hidden; }
+:root .hero-profile::before {
+  content: "ⓘ  Inspector"; position: static; width: auto; border-width: 0 0 1px; border-radius: 0;
+}
+:root .hero-profile::after { display: none; }
+:root .profile-head { padding: var(--s3) var(--s3) 0; }
+:root .profile-avatar {
+  /* 투명도 체커보드 = 스프라이트 미리보기 */
+  background:
+    repeating-conic-gradient(var(--bg-elev) 0 25%, var(--bg-card) 0 50%) 0 0 / 16px 16px;
+  border-color: var(--line-strong);
+}
+:root .profile-class {
+  font-family: var(--font-code); text-align: left; color: var(--text-dim);
+  padding: 4px 2px; border-bottom: 1px solid var(--line);
+}
+:root .hero-skills { margin-top: var(--s2); padding: 0 var(--s3); border: 0; }
+:root .skills-title {
+  font-family: var(--font-code); font-size: 0.75rem; font-weight: 600; color: var(--text);
+  margin: 0 calc(var(--s3) * -1) var(--s2); padding: 4px var(--s3);
+  background: var(--panel-head); border-block: 1px solid var(--line);
+}
+:root .skills-title::before { content: "▾ ☑ "; color: var(--accent); }
+:root .skill-row { grid-template-columns: 80px 1fr; align-items: start; gap: var(--s2); }
+:root .tier-badge {
+  border: 0; box-shadow: none; padding: 2px 0; font-family: var(--font-code); font-size: 0.75rem;
+}
+:root .chip { border-radius: var(--radius-sm); font-family: var(--font-code); }
+
+/* 강점 → 컴포넌트 */
+:root .stat { border-left: 1px solid var(--line-strong); }
+:root .stat-icon::before { content: "☑"; }
+:root .stat-icon { font-size: 0; }
+:root .stat-icon::before { font-size: 0.8125rem; }
+
+
+/* 버튼 → 툴바 버튼 */
+:root .btn { border-radius: var(--radius); font-size: 0.875rem; }
+:root .btn-ghost { background: var(--bg-card); }
+:root .hero-cta .btn-primary::before { content: "▶"; font-size: 0.75em; }
+
+/* 섹션 제목 → 에디터 탭 */
+:root .section-head { border-bottom: 1px solid var(--line-strong); gap: var(--s2); }
+:root .section-title {
+  font-family: var(--font-code); font-size: var(--fs-md); font-weight: 600;
+  padding: var(--s2) var(--s4); margin-bottom: -1px;
+  background: var(--bg-card); border: 1px solid var(--line-strong); border-bottom-color: var(--bg-card);
+  border-radius: var(--radius) var(--radius) 0 0; box-shadow: inset 0 2px 0 var(--accent);
+}
+:root .section-title::before { content: "▦ "; color: var(--accent); }
+
+
+/* 프로젝트 영상 → Game 뷰 */
+:root .project-media { border-color: var(--line-strong); }
+:root .project-media::before {
+  content: "▶  Game"; position: absolute; top: 0; left: 0; z-index: 1;
+  padding: 4px 12px; background: var(--panel-head);
+  border: solid var(--line-strong); border-width: 0 1px 1px 0; border-radius: 0 0 var(--radius) 0;
+  font-family: var(--font-code); font-size: 0.75rem; color: var(--text-dim);
+}
+:root .project-stage { font-family: var(--font-code); }
+:root .project-stage::before { content: "GameObject · "; color: var(--text-mute); }
+
+/* 프로젝트 정보 → Inspector 필드 */
+:root .project-meta { padding: 0; gap: 0; overflow: hidden; }
+:root .project-meta::before { content: "ⓘ  Inspector"; }
+:root .project-meta > div,
+:root .detail-meta > div {
+  display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: var(--s2);
+  padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line);
+}
+:root .project-meta > div:last-child { border-bottom: 0; }
+:root .project-meta dt,
+:root .detail-meta dt { margin: 0; font-weight: 500; }
+
+/* 목차 → Hierarchy */
+:root .toc-panel { overflow: hidden; }
+:root .toc-panel::before { content: "☰  Hierarchy"; }
+:root .toc-title { display: none; }
+:root .toc-list { border: 0; padding: var(--s1) 0 var(--s2); font-family: var(--font-code); }
+:root .toc-list::before {
+  content: "▾ ◆ Projects"; display: block; padding: 4px 10px; font-size: 0.8125rem; color: var(--text);
+}
+:root .toc-list a {
+  margin: 0; padding: 3px 10px 3px 28px; border: 0; border-radius: 0; font-size: 0.8125rem;
+}
+:root .toc-list a::before { content: "▸"; color: var(--text-mute); }
+:root .toc-list a.is-active { background: var(--accent); color: var(--accent-ink); }
+:root .toc-list a.is-active::before { color: inherit; }
+
+/* 업적 → Console 로그 (JS에서 로그 형식으로 렌더) */
+:root .toast-stack { top: auto; bottom: var(--s4); left: var(--s4); right: auto; }
+:root .toast {
+  width: min(460px, calc(100vw - var(--s6)));
+  padding: 0; border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: var(--bg-card); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transform: translateY(12px); display: block; overflow: hidden;
+}
+:root .toast.is-in { transform: none; }
+:root .console-head {
+  display: flex; justify-content: space-between; padding: 3px 10px;
+  background: var(--panel-head); border-bottom: 1px solid var(--line-strong);
+  font-family: var(--font-code); font-size: 0.6875rem; color: var(--text-mute);
+}
+:root .console-line {
+  display: flex; gap: var(--s2); padding: var(--s2) 10px;
+  font-family: var(--font-code); font-size: 0.8125rem; line-height: 1.5;
+}
+:root .console-line .log-icon { color: var(--accent); }
+:root .console-line .log-time { color: var(--text-mute); }
+:root .console-line small { display: block; color: var(--text-dim); font-size: 0.75rem; }
+:root .console-line strong, :root .console-line small { font-family: var(--font-body); }
+
+/* 상세 페이지 */
+:root .detail-meta { padding: 0; gap: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:root .detail-h2 { font-size: var(--fs-md); }
+:root .detail-h2::before { width: auto; height: auto; background: none; content: "▾"; color: var(--accent); }
+:root .challenge-num { font-family: var(--font-code); }
+:root .stage-link { border-radius: var(--radius); }
+
+@media (max-width: 1024px) {
+  /* 모바일에선 프로필 카드가 해체되므로 Inspector 제목 막대 숨김 */
+  :root .hero-profile::before { display: none; }
+  :root .toc-panel::before { display: none; }
+  :root .profile-head,
+  :root .hero-skills { border-radius: var(--radius); }
+  :root .hero-skills { padding: var(--s3); border: 1px solid var(--line-strong); overflow: hidden; }
+  :root .skills-title { margin: calc(var(--s3) * -1) calc(var(--s3) * -1) var(--s3); }
+}
+

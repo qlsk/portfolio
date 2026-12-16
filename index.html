@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>홍길동 | Game Client Developer</title>
+  <meta name="description" content="Unity 게임 클라이언트 개발자 포트폴리오 - 게임플레이 구현, 최적화, 협업 툴링">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="홍길동 | Game Client Developer">
+  <meta property="og:description" content="Unity 게임 클라이언트 개발자 포트폴리오">
+  <meta property="og:image" content="assets/images/og.png">
+  <meta name="theme-color" content="#f7f8fa">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <!-- ===== 헤더 + EXP 바 ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo hud" aria-label="맨 위로">&lt;<span data-profile="nameEn"></span>/&gt;</a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="주요 메뉴">
+        <ul>
+          <li><a href="#top" data-nav="top">Profile</a></li>
+          <li><a href="#projects" data-nav="projects">Projects</a></li>
+        </ul>
+      </nav>
+
+    </div>
+    <div class="exp-bar" aria-hidden="true"><div class="exp-fill"></div></div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero: 프로필 + 스킬 + 연락처 ===== -->
+    <section id="top" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="hero-kicker hud">PLAYER 1 READY</p>
+          <h1 class="hero-name" data-profile="name"></h1>
+          <p class="hero-role">
+            <span class="typing" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span>
+            <span class="sr-only" data-profile="class"></span>
+          </p>
+          <p class="hero-tagline" data-profile="tagline"></p>
+          <p class="hero-intro" data-profile="intro"></p>
+          <ul class="hero-stats" id="profile-strengths" aria-label="강점"></ul>
+          <!-- 프로젝트 이동 + 연락처 (Contact 통합) -->
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#projects">프로젝트 보기</a>
+            <button class="btn btn-ghost" type="button" id="copy-email" title="클릭해서 이메일 복사">
+              <span aria-hidden="true">✉</span>
+              <span id="copy-label" data-profile="email"></span>
+            </button>
+            <a class="btn btn-ghost" id="link-github" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="btn btn-ghost" id="link-resume" download>이력서 ↓</a>
+            <span class="sr-only" id="copy-status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- 캐릭터 카드: 아바타 + 스킬(장비창) -->
+        <aside class="hero-profile" aria-label="프로필">
+          <div class="profile-head">
+            <div class="profile-avatar" id="profile-avatar"></div>
+            <p class="profile-class hud">CLASS · <span data-profile="class"></span></p>
+          </div>
+          <div class="hero-skills">
+            <h2 class="skills-title hud">SKILLS</h2>
+            <div id="skill-tiers"></div>
+          </div>
+        </aside>
+      </div>
+      <a href="#projects" class="scroll-hint hud" aria-label="프로젝트로 이동">SCROLL ▼</a>
+    </section>
+
+    <!-- ===== Projects: 세로 나열 + 오른쪽 목차 ===== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title">Projects</h2>
+        </header>
+
+        <div class="projects-layout">
+          <div class="project-list" id="project-list"></div>
+
+          <aside class="project-toc" id="project-toc" aria-label="프로젝트 목차">
+            <button class="toc-toggle hud" type="button" aria-expanded="false" aria-controls="toc-panel">
+              ☰ STAGES
+            </button>
+            <div class="toc-panel" id="toc-panel">
+              <p class="toc-title hud">STAGE SELECT</p>
+              <ol class="toc-list" id="toc-list"></ol>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span data-year></span> <span data-profile="name"></span>. All rights reserved.</p>
+      <p class="hud">GAME OVER? — <a href="#top">CONTINUE ▲</a></p>
+    </div>
+  </footer>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
