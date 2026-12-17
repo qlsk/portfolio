@@ -6,8 +6,8 @@
  * ========================================================= */
 const PORTFOLIO = {
   profile: {
-    name: "홍길동",
-    nameEn: "Gildong Hong",
+    name: "장준혁",
+    nameEn: "Junhyeok Jang",
     class: "Game Client Developer",
     tagline: "플레이어가 손끝으로 느끼는 재미를 코드로 만듭니다.",
     intro:
