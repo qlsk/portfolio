@@ -24,7 +24,7 @@ const PORTFOLIO = {
   },
 
   // Hero 타이핑 문구 (순서대로 반복)
-  typingTexts: ["Game Client Developer", "Unity Gameplay Programmer", "Tools & Optimization"],
+  typingTexts: ["Game Client Developer", "Unity Gameplay Programmer", "AI-Assisted Development"],
 
   // tier: "MAIN"(주력) | "SUB"(사용 가능) | "LEARNING"(학습 중)
   skills: [
@@ -32,7 +32,6 @@ const PORTFOLIO = {
     { name: "C#", tier: "MAIN" },
     { name: "Git", tier: "MAIN" },
     { name: "Claude Code 하네스", tier: "SUB" },
-    { name: "Agents · Hooks", tier: "SUB" },
     { name: "Gemini 코드 리뷰 CI", tier: "SUB" },
     { name: "TDD (EditMode Test)", tier: "SUB" },
     { name: "DOTS / ECS", tier: "LEARNING" },
