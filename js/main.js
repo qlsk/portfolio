@@ -47,25 +47,24 @@
       .join("");
 
     return `<article class="project" id="${esc(p.id)}" aria-labelledby="${esc(p.id)}-title">
-      <div class="project-media">${mediaHTML(p)}</div>
-      <div class="project-body">
-        <div class="project-main">
-          <p class="project-stage hud">STAGE ${pad2(i + 1)}</p>
-          <h3 class="project-title" id="${esc(p.id)}-title">${esc(p.title)}</h3>
-          <p class="project-summary">${esc(p.summary)}</p>
-          <h4 class="label">핵심 성과</h4>
-          <ul class="project-highlights">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
-          <div class="project-actions">
-            <a class="btn btn-primary" href="project.html?id=${encodeURIComponent(p.id)}">자세히 보기 →</a>
-            ${extLinks}
-          </div>
-        </div>
+      <div class="project-side">
+        <div class="project-media">${mediaHTML(p)}</div>
         <dl class="project-meta">
           <div><dt>기간</dt><dd>${esc(p.period)}</dd></div>
           <div><dt>팀 구성</dt><dd>${esc(p.team)}</dd></div>
-          <div><dt>담당 역할</dt><dd><ul>${p.roles.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></dd></div>
           <div><dt>기술</dt><dd><ul class="chip-list">${p.tech.map((t) => `<li class="chip chip-sm">${esc(t)}</li>`).join("")}</ul></dd></div>
         </dl>
+      </div>
+      <div class="project-body">
+        <p class="project-stage hud">STAGE ${pad2(i + 1)}</p>
+        <h3 class="project-title" id="${esc(p.id)}-title">${esc(p.title)}</h3>
+        <p class="project-summary">${esc(p.summary)}</p>
+        <h4 class="label">핵심 성과</h4>
+        <ul class="project-highlights">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
+        <div class="project-actions">
+          <a class="btn btn-primary" href="project.html?id=${encodeURIComponent(p.id)}">자세히 보기 →</a>
+          ${extLinks}
+        </div>
       </div>
     </article>`;
   }
