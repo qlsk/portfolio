@@ -11,12 +11,12 @@ const PORTFOLIO = {
     class: "Game Client Developer",
     tagline: "플레이어가 손끝으로 느끼는 재미를 코드로 만듭니다.",
     intro:
-      "Unity 기반 게임 클라이언트 개발자입니다. 전투·조작감 같은 플레이 경험을 다듬는 일과, 팀이 빠르게 반복 개발할 수 있는 구조를 만드는 일을 좋아합니다.",
+      "Unity 기반 게임 클라이언트 개발자입니다. 조작감과 타격감처럼 플레이어가 직접 느끼는 부분을 다듬는 일을 좋아하고, 기능이 늘어나도 흔들리지 않는 구조를 고민합니다. AI\u00A0도구가 팀의 규칙 안에서 일하도록 개발 환경을 직접 설계해 사용합니다.",
     avatar: "", // 예: "assets/images/avatar.png"
     strengths: [
-      { title: "게임플레이 구현", desc: "전투, 스킬, 캐릭터 컨트롤러 등 핵심 플레이 로직 설계·구현" },
-      { title: "최적화", desc: "프로파일링 기반으로 프레임 드랍과 메모리 문제를 찾아 해결" },
-      { title: "협업 툴링", desc: "기획자가 직접 수치를 조정할 수 있는 에디터 툴 제작" },
+      { title: "게임플레이 구현", desc: "캐릭터 조작, 전투, 적 AI 등 핵심 플레이 로직 설계·구현" },
+      { title: "확장 가능한 구조", desc: "역할을 나눈 설계로 기능 추가와 수정이 쉬운 코드 작성" },
+      { title: "AI 개발 환경 설계", desc: "Claude Code의 Skill·서브에이전트·훅으로 기획 → 테스트 → 구현 → 리뷰 흐름을 자동화하고, 규칙과 테스트로 결과 품질을 관리" },
     ],
     email: "jhanggu0625@gmail.com",
     github: "https://github.com/qlsk",
@@ -31,7 +31,10 @@ const PORTFOLIO = {
     { name: "Unity", tier: "MAIN" },
     { name: "C#", tier: "MAIN" },
     { name: "Git", tier: "MAIN" },
-    { name: "C++", tier: "SUB" },
+    { name: "Claude Code 하네스", tier: "SUB" },
+    { name: "Agents · Hooks", tier: "SUB" },
+    { name: "Gemini 코드 리뷰 CI", tier: "SUB" },
+    { name: "TDD (EditMode Test)", tier: "SUB" },
     { name: "DOTS / ECS", tier: "LEARNING" },
     { name: "Python", tier: "LEARNING" },
   ],
